@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  --bp-bg: #0B0F1C;
+  --bp-accent: #C4541A;
+  --bp-accent-hover: #D4601F;
+  --bp-fg: #ffffff;
+  --bp-muted: rgba(255, 255, 255, 0.45);
+  --bp-surface: rgba(255, 255, 255, 0.04);
+  --bp-border: rgba(255, 255, 255, 0.08);
+  --font-display: var(--font-geist), system-ui, sans-serif;
+}
+
+.footer-nav-link:hover { color: #fff !important; transition: color 0.15s ease; }
+.footer-nav-link-orange:hover { color: #C4541A !important; transition: color 0.15s ease; }
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bp-bg);
+  color: var(--bp-fg);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--bp-accent);
+  color: #fff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Nav CTA — visible on desktop only */
+@media (min-width: 768px) {
+  .nav-cta {
+    display: inline-block !important;
+  }
+}
+
+/* ── Mobile hero fixes (iOS + Android Chrome on phone) ── */
+@media (max-width: 767px) {
+  /* On mobile the hero content nearly fills 100vh, so flex-end pushes the
+     badge right up behind the nav. Switch to flex-start + top clearance. */
+  .hero-section {
+    justify-content: flex-start !important;
+    padding-top: 108px !important; /* nav height (80px) + breathing room */
+  }
+
+  /* Stop hero CTA buttons from stretching full-width inside the flex column */
+  .hero-cta-wrap {
+    align-self: flex-start;
+  }
+}
+
+/* ── Skip to content (a11y) ── */
+.skip-to-content {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  text-decoration: none;
+}
+.skip-to-content:focus {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  z-index: 9999;
+  padding: 8px 16px;
+  background: #fff;
+  color: #000;
+  font-weight: 600;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
